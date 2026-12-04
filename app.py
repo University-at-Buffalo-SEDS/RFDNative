@@ -57,9 +57,6 @@ class App(tk.Tk):
         self.progress_text = tk.StringVar(value='No upload in progress')
         self._build()
         self.refresh_ports()
-        default = Path.home() / 'Downloads' / 'RFDAsync V4.03 rfd900x2.gbl'
-        if default.exists():
-            self.load_firmware(default)
         threading.Thread(target=self.worker, name='rfd-serial', daemon=True).start()
         self.after(75, self.drain_events)
 
